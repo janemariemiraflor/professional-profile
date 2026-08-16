@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jane Marie Miraflor — Accounting &amp; Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efece1;
+    --paper-deep:#e7e3d5;
+    --ink:#1c2b39;
+    --ink-soft:#3c5064;
+    --ink-faint:#6b7c8c;
+    --rule:#c7bfa6;
+    --rule-strong:#a99e7c;
+    --credit:#2f6b52;
+    --debit:#a8442e;
+    --brass:#a3803f;
+    --brass-bg:#f1e6cd;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  ::selection{background:var(--brass-bg); color:var(--ink);}
+
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--credit); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .serif{font-family:'Fraunces', serif;}
+
+  /* subtle paper texture via layered gradients */
+  body{
+    background-image:
+      repeating-linear-gradient(180deg, transparent, transparent 27px, rgba(28,43,57,0.035) 28px),
+      radial-gradient(ellipse at top left, rgba(163,128,63,0.06), transparent 45%);
+    background-attachment:fixed;
+  }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ===== Header / masthead ===== */
+  header.masthead{
+    padding:56px 0 28px;
+    border-bottom:3px double var(--ink);
+    position:relative;
+  }
+  header.masthead::before{
+    content:"";
+    position:absolute;
+    top:-1px; left:-28px; right:-28px;
+    height:6px;
+    background:linear-gradient(90deg, var(--credit) 0 33%, var(--brass) 33% 66%, var(--debit) 66% 100%);
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
+  }
+  .masthead-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:600;
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px, 6vw, 56px);
+    letter-spacing:-0.01em;
+    margin:6px 0 4px;
+    line-height:1.02;
+  }
+  .role-line{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+    max-width:60ch;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .contact-row span{white-space:nowrap;}
+  .contact-row .sep{color:var(--rule-strong);}
+
+  /* ===== Ledger tab nav ===== */
+  nav.tabs{
+    display:flex; gap:2px; margin-top:26px; flex-wrap:wrap;
+  }
+  nav.tabs a{
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    border-bottom:none;
+    border-top:2px solid transparent;
+    padding:8px 14px 7px;
+    border-radius:5px 5px 0 0;
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  nav.tabs a:nth-child(1){border-top-color:var(--credit);}
+  nav.tabs a:nth-child(2){border-top-color:var(--brass);}
+  nav.tabs a:nth-child(3){border-top-color:var(--debit);}
+  nav.tabs a:nth-child(4){border-top-color:var(--credit);}
+  nav.tabs a:nth-child(5){border-top-color:var(--brass);}
+  nav.tabs a:hover{background:var(--brass-bg); color:var(--ink);}
+
+  /* ===== Section frame ===== */
+  section{
+    padding:44px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:22px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#fff;
+    background:var(--brass);
+    border:1px solid var(--brass);
+    border-radius:3px;
+    padding:2px 7px;
+  }
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0;
+    letter-spacing:-0.005em;
+  }
+  .section-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-left:auto;
+  }
+
+  /* ===== Summary / memo ===== */
+  .memo{
+    position:relative;
+    background:var(--paper-deep);
+    border-left:3px solid var(--brass);
+    padding:22px 26px;
+    border-radius:2px;
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .memo strong{color:var(--ink); font-weight:600;}
+  .memo::before{
+    content:"MEMO";
+    position:absolute; top:-9px; left:20px;
+    background:var(--paper);
+    padding:0 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    color:var(--brass);
+  }
+
+  /* ===== Skills — trial balance grid ===== */
+  .tb{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+  .tb caption{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding-bottom:8px;
+  }
+  .tb-group-row td{
+    padding-top:18px;
+    padding-bottom:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--credit);
+    border-bottom:1px solid var(--rule-strong);
+  }
+  .tb-group-row:first-child td{padding-top:0;}
+  .tb-item-row td{
+    padding:7px 0;
+    border-bottom:1px dashed var(--rule);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  .tb-item-row td:first-child{width:22px; color:var(--ink-faint); font-family:'IBM Plex Mono', monospace; font-size:11px;}
+  .tb-item-row:hover{color:var(--ink); background:rgba(163,128,63,0.05);}
+
+  .pill-line{display:flex; flex-wrap:wrap; gap:8px 10px; padding:2px 0 6px;}
+  .pill{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:4px 9px;
+  }
+
+  /* ===== Experience — running ledger ===== */
+  .ledger{
+    width:100%;
+    border-collapse:collapse;
+  }
+  .ledger thead th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    text-align:left;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--ink);
+  }
+  .ledger thead th.num{text-align:right;}
+  .entry-row td{
+    padding:16px 8px 4px 0;
+    vertical-align:top;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry-row:last-child td{border-bottom:none;}
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--credit);
+    font-weight:500;
+    white-space:nowrap;
+    width:150px;
+  }
+  .entry-role{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:17px;
+    color:var(--ink);
+    margin:0 0 2px;
+  }
+  .entry-co{
+    font-size:13.5px;
+    color:var(--brass);
+    font-weight:500;
+    margin:0 0 10px;
+  }
+  .entry-bullets{
+    margin:0; padding-left:18px;
+    font-size:14.5px;
+    line-height:1.62;
+    color:var(--ink-soft);
+  }
+  .entry-bullets li{margin-bottom:6px;}
+  .entry-bullets li::marker{color:var(--brass);}
+  .running-balance{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    text-align:right;
+    color:var(--credit);
+    white-space:nowrap;
+    width:110px;
+    padding-top:18px;
+  }
+  .running-balance .yrs{display:block; font-size:16px; font-weight:600;}
+  .running-balance .lbl{display:block; font-size:9.5px; color:var(--ink-faint); letter-spacing:0.06em; text-transform:uppercase; margin-top:2px;}
+
+  .balance-stamp{
+    margin-top:30px;
+    display:flex; align-items:center; gap:14px;
+    justify-content:flex-end;
+  }
+  .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--credit);
+    border:2px solid var(--credit);
+    border-radius:6px;
+    padding:8px 16px;
+    transform:rotate(-2deg);
+    background:rgba(47,107,82,0.06);
+  }
+
+  /* ===== Certifications — seals ===== */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+    gap:14px;
+  }
+  .cert-card{
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:16px 16px 14px;
+    background:var(--paper-deep);
+    position:relative;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cert-card:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(28,43,57,0.08);}
+  .cert-card .seal{
+    width:28px; height:28px;
+    border-radius:50%;
+    border:1.5px solid var(--brass);
+    background:var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#fff;
+    margin-bottom:10px;
+  }
+  .cert-card:nth-child(3n+2) .seal{background:var(--credit); border-color:var(--credit);}
+  .cert-card:nth-child(3n) .seal{background:var(--debit); border-color:var(--debit);}
+  .cert-card:nth-child(3n+2){border-left:3px solid var(--credit);}
+  .cert-card:nth-child(3n+3){border-left:3px solid var(--debit);}
+  .cert-card:nth-child(3n+1){border-left:3px solid var(--brass);}
+  .cert-card p{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.4;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .cert-kind{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:block;
+    margin-top:6px;
+  }
+
+  /* ===== Education + closing ===== */
+  .closing{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:28px;
+  }
+  @media (max-width:640px){ .closing{grid-template-columns:1fr;} }
+  .edu-card{
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:20px 22px;
+    background:var(--paper-deep);
+  }
+  .edu-card h3{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    margin:0 0 4px;
+  }
+  .edu-card p{margin:2px 0; font-size:14px; color:var(--ink-soft);}
+  .edu-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass);}
+
+  .cta-card{
+    border:1px solid var(--ink);
+    border-radius:6px;
+    padding:20px 22px;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .cta-card h3{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    margin:0 0 8px;
+    color:var(--paper);
+  }
+  .cta-card p{font-size:13.5px; color:#c7d0d8; margin:0 0 14px; line-height:1.5;}
+  .cta-links{display:flex; flex-direction:column; gap:8px;}
+  .cta-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    color:var(--paper);
+    display:flex; align-items:center; gap:8px;
+    padding:8px 10px;
+    border:1px solid rgba(239,236,225,0.25);
+    border-radius:4px;
+    transition:background 0.15s ease, border-color 0.15s ease;
+  }
+  .cta-links a:hover{background:rgba(239,236,225,0.08); border-color:var(--brass);}
+
+  footer{
+    padding:30px 0 60px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.04em;
+  }
+
+  /* fade-in on scroll */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <div class="masthead-eyebrow">Statement of Professional Standing — No. 10YR / PH</div>
+        <h1 class="name">Jane Marie Miraflor</h1>
+        <p class="role-line">Accounting &amp; finance professional — payroll, retail accounting, and reconciliation across 10 years and 6 organizations, closed clean.</p>
+      </div>
+    </div>
+    <div class="contact-row">
+      <span>+63 985 026 4492</span>
+      <span class="sep">·</span>
+      <span>janemariemiraflor@gmail.com</span>
+      <span class="sep">·</span>
+      <span>Metro Manila, Philippines</span>
+    </div>
+    <nav class="tabs">
+      <a href="#summary">Summary</a>
+      <a href="#skills">Trial Balance</a>
+      <a href="#experience">Ledger</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#close">Closing Entry</a>
+    </nav>
+  </header>
+
+  <section id="summary" class="reveal">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Summary</h2>
+    </div>
+    <div class="memo">
+      Accounting and finance professional with <strong>10 years of experience</strong> in payroll, retail accounting, financial operations, reconciliations, documentation management, audit support, and month-end closing support. Experienced in financial reporting, operational analysis, and cross-functional collaboration across multiple retail locations. Highly proficient in Microsoft Excel and experienced using <strong>ADP WorkforceNow, Laserfiche, SharePoint, Smartsheet, Salesforce, Bullhorn, and Box</strong>. Committed to accuracy, compliance, continuous improvement, and delivering high-quality financial support.
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills</h2>
+      <span class="section-sub">as of Aug 2026</span>
+    </div>
+
+    <table class="tb">
+      <caption>Accounting &amp; Finance</caption>
+      <tbody>
+        <tr class="tb-item-row"><td>—</td><td>Retail Accounting, Payroll Processing, Financial Reporting</td></tr>
+        <tr class="tb-item-row"><td>—</td><td>Month-End Close Support, Accounts Payable, Billing</td></tr>
+        <tr class="tb-item-row"><td>—</td><td>Documentation Review, Invoice Verification, Expense Tracking</td></tr>
+        <tr class="tb-item-row"><td>—</td><td>Credit Card Reconciliation, Bank Reconciliation, Financial Auditing</td></tr>
+      </tbody>
+    </table>
+
+    <table class="tb" style="margin-top:8px;">
+      <caption>Systems &amp; Software</caption>
+      <tbody>
+        <tr class="tb-item-row"><td colspan="2">
+          <div class="pill-line">
+            <span class="pill">Excel — PivotTables, Power Query, VLOOKUP, Advanced Formulas</span>
+            <span class="pill">ADP WorkforceNow</span>
+            <span class="pill">Laserfiche</span>
+            <span class="pill">SharePoint</span>
+            <span class="pill">Smartsheet</span>
+            <span class="pill">Salesforce</span>
+            <span class="pill">Bullhorn</span>
+            <span class="pill">Box</span>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+
+    <table class="tb" style="margin-top:8px;">
+      <caption>Core Competencies</caption>
+      <tbody>
+        <tr class="tb-item-row"><td colspan="2">
+          <div class="pill-line">
+            <span class="pill">Financial Analysis</span>
+            <span class="pill">Reconciliation</span>
+            <span class="pill">Data Investigation</span>
+            <span class="pill">Documentation Management</span>
+            <span class="pill">Process Improvement</span>
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Attention to Detail</span>
+            <span class="pill">Time Management</span>
+            <span class="pill">Cross-functional Collaboration</span>
+            <span class="pill">Independent Work</span>
+            <span class="pill">Typing 55–70 WPM</span>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <span class="section-sub">running ledger, most recent first</span>
+    </div>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th style="width:150px;">Period</th>
+          <th>Entry</th>
+          <th class="num">Tenure</th>
+        </tr>
+      </thead>
+      <tbody id="ledger-body">
+
+        <tr class="entry-row">
+          <td class="entry-date">Aug 2022 – Mar 2026</td>
+          <td>
+            <p class="entry-role">Retail Accountant</p>
+            <p class="entry-co">eClerx Philippines, Inc.</p>
+            <ul class="entry-bullets">
+              <li>Managed retail accounting operations for 65+ sites, including daily paperwork review, document organization, logging, system uploads, and reconciliation of POS, fuel, deposits, lottery, invoices, BOL, Petromail, network card, and LDDA reports.</li>
+              <li>Performed daily and weekly audits using Laserfiche, PDI, Box, SharePoint, and Smartsheet, investigating missing documentation, fuel variances, cash over/short discrepancies, invoice mismatches, and other operational exceptions.</li>
+              <li>Conducted weekly fuel reviews using PDI/FIFI reports, investigating gallon variances related to midnight-stick timing, operating hours, BOL entries, missing or bounced transactions, and net increase issues.</li>
+              <li>Conducted mid-month and month-end reviews of zero-sales, missing, and exact-stick locations and validated supporting documentation and variances.</li>
+              <li>Reviewed refunds, vendor invoices, car wash transactions, and supporting paperwork, verifying entries against source documents and coordinating required approvals and escalations.</li>
+              <li>Provided Monday coverage for 14 SPR CA Texas sites, reviewing and organizing three days of paperwork, maintaining audit logs, tracking missing items, and escalating exceptions.</li>
+              <li>Performed daily Toast Go Polling audits for assigned Alltown Fresh sites using DRSA and Toast Sales Summary reports and tracked missing documentation.</li>
+              <li>Performed credit card and loyalty reconciliations across BP, Fiserv, Citgo, Mobil, Motiva, and Shell accounts, reconciling adjustments, fees, PPG/royalty rollbacks, rebates, chargebacks, loyalty activity, host transactions, and other reconciling items.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">3.6 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+        <tr class="entry-row">
+          <td class="entry-date">Nov 2021 – Aug 2022</td>
+          <td>
+            <p class="entry-role">Payroll Specialist</p>
+            <p class="entry-co">EMAPTA Versatile, Inc.</p>
+            <ul class="entry-bullets">
+              <li>Pulled and organized timesheets from VMS websites and Outlook, renaming PDFs to standard naming conventions for SharePoint storage.</li>
+              <li>Coded and reviewed timesheet data by contract-specific pay categories — Regular, Overtime, Shift Differential, On-Call — and entered payroll data into spreadsheets.</li>
+              <li>Maintained and verified nurse profiles and required documentation in Salesforce and TKO.</li>
+              <li>Monitored allowances and reimbursements, proposed adjustments, and followed up on disputes through resolution.</li>
+              <li>Coordinated with Program Managers, Account Owners, and Recruiters to resolve payroll and billing concerns, including collections and short payments.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">0.8 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+        <tr class="entry-row">
+          <td class="entry-date">Oct 2018 – Oct 2021</td>
+          <td>
+            <p class="entry-role">Payroll Support</p>
+            <p class="entry-co">Sourcefit Philippines, Inc.</p>
+            <ul class="entry-bullets">
+              <li>Managed weekly payroll processing for over 400 nurses nationwide using Bullhorn and ADP.</li>
+              <li>Collected and reviewed timesheets from VMS websites, Outlook, and efax; resolved missing submissions and attendance discrepancies.</li>
+              <li>Coded employee hours by pay type and processed adjustments — travel, bonuses, advances, reimbursements, and deductions.</li>
+              <li>Maintained payroll documentation, including W-4 and I-9 forms, and reviewed client invoices for billing accuracy.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">3.0 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+        <tr class="entry-row">
+          <td class="entry-date">Apr 2018 – Aug 2018</td>
+          <td>
+            <p class="entry-role">Accounting Assistant</p>
+            <p class="entry-co">Dragonhart Construction Enterprise, Inc.</p>
+            <ul class="entry-bullets">
+              <li>Prepared and reviewed Accounts Payable Vouchers and supporting documentation; generated APV listings and managed joint venture billing charges.</li>
+              <li>Maintained advance schedules, monitored petty cash, and coordinated payments for utilities, rent, suppliers, and other transactions.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">0.4 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+        <tr class="entry-row">
+          <td class="entry-date">Aug 2016 – Mar 2018</td>
+          <td>
+            <p class="entry-role">Finance Associate</p>
+            <p class="entry-co">Demo Power Philippines, Inc.</p>
+            <ul class="entry-bullets">
+              <li>Processed weekly payroll for over 930 Promoters and Coordinators nationwide using MS Excel — salaries, reimbursements, incentives, payslips, final pay, and 13th month pay.</li>
+              <li>Prepared journal entries, government remittances, payroll reports, and financial records.</li>
+              <li>Reconciled and monitored bank accounts, outstanding checks, and deposits in transit.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">1.6 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+        <tr class="entry-row">
+          <td class="entry-date">Jul 2015 – Jul 2016</td>
+          <td>
+            <p class="entry-role">Billing Associate</p>
+            <p class="entry-co">Kabraso Multipurpose Cooperative <span style="color:var(--ink-faint); font-weight:400;">(assigned to Demo Power Philippines, Inc.)</span></p>
+            <ul class="entry-bullets">
+              <li>Managed operational expense replenishments, employee cash advance liquidations, and payroll audits for client billing.</li>
+              <li>Prepared client billing statements, invoices, accounts receivable journal entries, and payroll-related billings.</li>
+              <li>Coordinated with clients regarding billing terms, payment schedules, and discounts.</li>
+            </ul>
+          </td>
+          <td class="running-balance"><span class="yrs">1.0 yrs</span><span class="lbl">this role</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="balance-stamp">
+      <span class="stamp mono">10 YRS — BALANCED ✓</span>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card"><div class="seal">QB</div><p>Intuit Bookkeeping Certification</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">QB</div><p>QuickBooks Online Certification — Level 1</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">QB</div><p>QuickBooks Online Certification — Level 2</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">QB</div><p>QuickBooks Online Payroll Certification</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">QB</div><p>QuickBooks Desktop Certification</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">QB</div><p>QuickBooks Desktop Enterprise Certification</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">XA</div><p>Xero Advisor Certified</p><span class="cert-kind">Accounting</span></div>
+      <div class="cert-card"><div class="seal">CS</div><p>Civil Service Eligibility — Professional</p><span class="cert-kind">Professional</span></div>
+      <div class="cert-card"><div class="seal">6σ</div><p>Lean Six Sigma White Belt</p><span class="cert-kind">Professional</span></div>
+    </div>
+  </section>
+
+  <section id="close" class="reveal">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Education &amp; Closing Entry</h2>
+    </div>
+    <div class="closing">
+      <div class="edu-card">
+        <span class="edu-date">2011 – 2015</span>
+        <h3>Bachelor of Science in Banking and Finance</h3>
+        <p>Polytechnic University of the Philippines</p>
+        <p>Sta. Mesa, Manila</p>
+      </div>
+      <div class="cta-card">
+        <h3>Reach out</h3>
+        <p>Open to payroll, reconciliation, and financial operations roles.</p>
+        <div class="cta-links">
+          <a href="mailto:janemariemiraflor@gmail.com">✉ janemariemiraflor@gmail.com</a>
+          <a href="tel:+639850264492">☎ +63 985 026 4492</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    JANE MARIE MIRAFLOR — METRO MANILA, PHILIPPINES — STATEMENT PREPARED AUG 2026
+  </footer>
+</div>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.08});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
